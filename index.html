@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Portfolio Marcos Ramiro</title>
+<meta name="claude:search" content="Portfolio web interactivo en 3D de Marcos Ramiro, desarrollador web full stack de Zaragoza. Al hacer scroll, un ascensor sube por un edificio mudéjar animado, modelado en Blender, y el cielo pasa de la mañana a la noche: sistemas, back-end, front-end y el proyecto Heart to Heart en la azotea. Currículum visual, maqueta 3D, página personal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Desarrollador web full stack: Laravel, Vue.js y Python. Un currículum en 3D que se recorre en ascensor.">
+<meta property="og:title" content="Marcos Ramiro, desarrollador web full stack">
+<meta property="og:description" content="Un currículum en 3D que se recorre en ascensor.">
+<meta property="og:image" content="https://marcosramiro2005.github.io/portfolio/portada.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a389c;--deep:#122a78;--ink:#fff;--soft:#d6e0ff;--sun:#ffc93c;--night:#14203f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.4vw,72px)}h2{font-size:clamp(34px,3.8vw,52px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<script>document.documentElement.classList.add('js')</script>
+<style>
+#cielo{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden;background:#1a389c}
+#cielo div{position:absolute;inset:-2% -4% 0;height:124%;top:-22%;background-size:cover;background-position:50% 100%;will-change:opacity,transform}
+#dia{background-image:url(torre/cielo_dia.jpg)}#tarde{background-image:url(torre/cielo_tarde.jpg);opacity:0}#noche{background-image:url(torre/cielo_noche.jpg);opacity:0}
+#globo{position:fixed;left:0;top:0;z-index:2;max-width:230px;padding:10px 14px;border-radius:12px;background:#fff;color:var(--night);font-weight:700;font-size:15px;line-height:1.35;pointer-events:none;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.3,1.7,.5,1)}
+#globo.on{opacity:1;scale:1}
+#sonido{position:fixed;z-index:3;right:max(16px,2vw);top:16px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--night);color:#fff;font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+#visor{display:grid;place-items:center;height:44px;margin-bottom:4px;border-radius:8px;background:#060b1a;color:var(--sun);font:800 20px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.js .txt>*{opacity:0;translate:-28px 0;transition:opacity .6s,translate .7s cubic-bezier(.2,.9,.3,1)}
+.js .ve>*{opacity:1;translate:none}
+.js .ve>:nth-child(2){transition-delay:.09s}.js .ve>:nth-child(3){transition-delay:.18s}.js .ve>:nth-child(4){transition-delay:.27s}.js .ve>:nth-child(5){transition-delay:.36s}.js .ve>:nth-child(6){transition-delay:.45s}
+.js .tec li{scale:0;transition:scale .5s cubic-bezier(.3,1.8,.5,1);transition-delay:calc(.35s + var(--i,0)*.06s)}.js .ve .tec li{scale:1}
+h1 b{display:inline-block;font-weight:inherit}.js h1 i{display:inline-block;font-style:normal;translate:0 .9em;opacity:0;transition:translate .7s cubic-bezier(.3,1.7,.5,1),opacity .3s;transition-delay:calc(.25s + var(--i)*.045s)}.js .ve h1 i,.js .ve i{translate:none;opacity:1}
+#escena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;cursor:grab}
+#escena.girando{cursor:grabbing}
+#rotulos{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#rotulos span{position:absolute;left:0;top:0;padding:4px 10px;border-radius:6px;background:#fff;color:var(--night);font-weight:700;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .25s}
+#rotulos span::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#fff}
+#carga{position:fixed;right:0;top:50vh;width:58%;text-align:center;color:var(--soft);font-size:15px;pointer-events:none}
+#carga i{display:block;width:180px;height:6px;margin:10px auto 0;border-radius:3px;background:linear-gradient(var(--sun) 0 0) 0/var(--p,0%) 100% no-repeat var(--deep)}
+#carga img{display:none;max-width:100%;max-height:80vh}
+nav{position:fixed;z-index:3;right:max(16px,2vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:6px;padding:8px;border-radius:14px;background:var(--night)}
+nav a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:800 17px "Red Hat Display",sans-serif;text-decoration:none;color:#fff;border:2px solid #52608a}
+nav a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--night)}
+main{position:relative;pointer-events:none}
+main section{min-height:125vh;display:flex;align-items:center;padding:8vh 0 8vh max(5vw,20px)}
+.txt{width:min(39vw,500px);pointer-events:auto;padding:30px 32px 34px;border-radius:22px;background:var(--bg)}
+.txt>*+*{margin-top:18px}
+.lead{font-size:20px;line-height:1.45;color:var(--soft)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.sol{background:var(--sun);border-color:var(--sun);color:var(--night)}
+.btn:hover{background:#fff;border-color:#fff;color:var(--night)}
+</style>
+<div id="cielo" aria-hidden="true"><div id="dia"></div><div id="tarde"></div><div id="noche"></div></div>
+<canvas id="escena" role="img" aria-label="Maqueta 3D de un edificio de cuatro plantas con un ascensor. Cada planta representa una parte del perfil de Marcos Ramiro."></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+<div id="carga" role="status"><b>Construyendo el edificio</b><i></i><img src="torre/edificio.jpg" alt="Render del edificio" loading="lazy"></div>
+<div id="globo" role="status"></div><button id="sonido" type="button" aria-pressed="false">Activar sonido</button>
+<nav aria-label="Botonera del ascensor">
+<a href="#inicio" aria-label="Inicio, planta calle">C</a><a href="#sistemas" aria-label="Planta baja, sistemas y redes">B</a><a href="#backend" aria-label="Planta 1, back-end">1</a><a href="#frontend" aria-label="Planta 2, front-end">2</a><a href="#proyecto" aria-label="Azotea, Heart to Heart">A</a><a href="#contacto" aria-label="Contacto">@</a><div id="visor" aria-hidden="true">C</div>
+</nav>
+<main>
+<section id="inicio"><div class="txt">
+<h1>Marcos Ramiro</h1>
+<p class="lead">Desarrollador web full stack en Zaragoza. Trabajo con Laravel, Vue.js y Python.</p>
+<p>Este edificio es mi currículum. Empieza en los cables y termina en la azotea, con mi proyecto final. Arrástralo para girarlo y toca el robot, el corazón o el mostrador.</p>
+<p class="acc"><a class="btn sol" href="#sistemas">Subir en ascensor</a><a class="btn" href="https://github.com/marcosramiro2005">GitHub</a><a class="btn" href="https://www.linkedin.com/in/marcos-ramiro-roig-2ba8a6167">LinkedIn</a></p>
+</div></section>
+
+<style>
+.job{padding-top:16px;border-top:2px solid #6e8be6}
+.job p{margin-top:6px;color:var(--soft)}
+.job .f{color:#fff;font-weight:500;font-size:15px;margin-top:2px}
+.tec{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;list-style:none;font-weight:700}
+.tec li{border-bottom:3px solid var(--sun)}
+.job ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}.job li+li{margin-top:4px}
+</style>
+<section id="sistemas"><div class="txt">
+<h2>Sistemas y redes</h2>
+<p class="lead">Antes de programar webs, monté equipos, configuré redes y resolví incidencias.</p>
+<ul class="tec"><li>Linux</li><li>Windows</li><li>Redes LAN</li><li>Bash</li><li>Hardware</li></ul>
+<div class="job"><h3>Técnico de soporte informático, EMBOU</h3><p class="f">Prácticas, marzo a junio de 2023</p>
+<p>Diagnóstico de hardware, software y conectividad, puesta a punto de equipos y redes, y atención a usuarios en persona y por teléfono.</p></div>
+<div class="job"><h3>Técnico en Sistemas Microinformáticos y Redes</h3><p class="f">Colegio Montessori, 2021 a 2023</p></div>
+</div></section>
+
+<section id="backend"><div class="txt">
+<h2>Back-end y datos</h2>
+<p class="lead">Aquí se guardan los datos, se atienden las peticiones y todo viaja en contenedores.</p>
+<ul class="tec"><li>PHP</li><li>Laravel</li><li>Python</li><li>Flask</li><li>Java</li><li>API REST</li><li>MySQL</li><li>SQLite</li><li>Eloquent</li><li>Docker</li></ul>
+<div class="job"><h3>Cómo trabajo</h3><p>Arquitectura MVC, entornos con Docker y control de versiones con Git y GitHub. Me interesa especialmente el desarrollo seguro de aplicaciones.</p></div>
+<div class="job"><h3>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</h3><p class="f">MEDAC Zaragoza, 2023 a 2025</p></div>
+</div></section>
+
+<section id="frontend"><div class="txt">
+<h2>Front-end</h2>
+<p class="lead">Interfaces accesibles, rápidas y que se adaptan a cualquier pantalla.</p>
+<ul class="tec"><li>JavaScript</li><li>Vue.js 3</li><li>Inertia.js</li><li>Tailwind CSS</li><li>Bootstrap</li><li>HTML5</li><li>CSS3</li><li>Vite</li><li>Figma</li></ul>
+<div class="job"><h3>Desarrollador web front‑end, Grupo Vodafone</h3><p class="f">Prácticas, marzo a junio de 2025</p>
+<p>Diseño y desarrollo de páginas corporativas para el segmento de empresas, con mejoras de rendimiento y de experiencia de usuario, junto al equipo de marketing digital.</p></div>
+<div class="job"><h3>Técnico Superior en Desarrollo de Aplicaciones Web</h3><p class="f">CPIFP Los Enlaces, 2025 a 2026</p></div>
+</div></section>
+
+<section id="proyecto"><div class="txt">
+<h2>Heart to Heart</h2>
+<p class="lead">Una aplicación web de bienestar mental, diseñada en Figma y programada de principio a fin. Es mi proyecto final de DAW, de 2026.</p>
+<ul class="tec"><li>Laravel 13</li><li>Vue.js 3</li><li>Inertia.js</li><li>Flask</li><li>SQLite</li><li>Docker</li><li>Chart.js</li></ul>
+<div class="job"><h3>Qué hay en la azotea</h3><ul>
+<li><b>El robot</b> es Hearty, el chatbot de IA, hecho con Python y Flask y conectado por API REST.</li>
+<li><b>Las jardineras</b> son el panel de analítica emocional, con Chart.js.</li>
+<li><b>El banco</b> es el foro de la comunidad.</li>
+<li><b>El corazón</b> reúne las técnicas de bienestar, los logros y los niveles.</li></ul></div>
+<p class="acc"><a class="btn sol" href="https://heart-to-heart-marcos.fly.dev">Probar la aplicación</a><a class="btn" href="https://github.com/marcosramiro2005/heart-to-heart">Ver el código</a></p>
+</div></section>
+
+<style>
+.dat{display:grid;gap:14px;margin:26px 0 0}.dat dt{color:var(--soft);font-size:15px}.dat dd{margin:0;font-weight:700;font-size:19px;overflow-wrap:anywhere}
+footer{margin-top:34px;color:var(--soft);font-size:15px}
+@media(max-width:900px){
+#escena,#rotulos,#cielo{height:56vh;height:56svh;bottom:auto}#cielo div{height:112%;top:-12%}
+#sonido{top:8px;left:8px;right:auto;min-height:40px;font-size:14px;padding:0 12px}#visor{height:34px;font-size:16px}
+#carga{width:100%;top:24vh}
+nav{top:28vh;top:28svh;right:8px;padding:5px;gap:3px}nav a{width:38px;height:38px;font-size:15px}
+main section{display:block;min-height:0;padding:56vh 0 0;padding-top:56svh}
+.txt{width:auto;background:var(--bg);padding:26px max(20px,5vw) 40px;border-radius:0;min-height:46vh}
+.txt>.lead,.txt>.job,.txt>p{max-width:62ch}
+#rotulos span{font-size:13px;padding:3px 8px}
+html{scroll-padding-top:0}}
+</style>
+<section id="contacto"><div class="txt">
+<h2>¿Hablamos?</h2>
+<p class="lead">Estoy disponible para incorporarme de inmediato.</p>
+<dl class="dat"><div><dt>Correo</dt><dd><a href="mailto:marcosramiro2005@gmail.com">marcosramiro2005@gmail.com</a></dd></div>
+<div><dt>Idiomas</dt><dd>Español nativo e inglés B1, preparando el B2</dd></div></dl>
+<p class="acc"><a class="btn sol" href="https://www.linkedin.com/in/marcos-ramiro-roig-2ba8a6167">Escríbeme en LinkedIn</a><a class="btn" href="https://github.com/marcosramiro2005">GitHub</a></p>
+<footer>Edificio modelado en Blender con ayuda de IA y mostrado con Three.js. Cielos generados con ForgeGUI. Inspirado en el mudéjar de Zaragoza.</footer>
+</div></section>
+</main>
+
+<script>
+{ // Entrada animada de los textos
+const h=document.querySelector('h1');h.setAttribute('aria-label',h.textContent);let n=0;
+h.innerHTML=h.textContent.split(' ').map(p=>'<b aria-hidden="true">'+[...p].map(l=>`<i style="--i:${n++}">${l}</i>`).join('')+'</b>').join(' ');
+document.querySelectorAll('.tec').forEach(u=>[...u.children].forEach((l,i)=>l.style.setProperty('--i',i)));
+const ver=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('ve')),{threshold:.12});
+document.querySelectorAll('.txt').forEach(e=>ver.observe(e));
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="escena.js"></script>
+</body></html>
